@@ -129,7 +129,7 @@ class BookingEngine:
         fee, reason = (reschedule_fee(moment, recurrence_id)
                        if moment else (0.0, "未计费（未提供当前时刻）"))
         ov = Override(recurrence_id=recurrence_id, new_start=new_start,
-                      sequence=series.sequence + 1)
+                      sequence=series.sequence + 1, room=target_room)
         series.overrides.append(ov)
         series.sequence += 1
         if interpreter:

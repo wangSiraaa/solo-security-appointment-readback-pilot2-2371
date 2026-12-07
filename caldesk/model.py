@@ -46,10 +46,11 @@ class Series:
         return expand_weekly_rrule(self.start, self.rrule, horizon=horizon)
 
     def override_for(self, key: datetime) -> "Override | None":
-        for ov in self.overrides:
-            if ov.recurrence_id == key:
-                return ov
-        return None
+        """同一原实例可能被多次改时；只认 *最后办妥* 的那次（sequence 最大）。"""
+        matches = [ov for ov in self.overrides if ov.recurrence_id == key]
+        if not matches:
+            return None
+        return max(matches, key=lambda ov: ov.sequence)
 
     def effective_occurrences(self, horizon: datetime | None = None):
         """展开为真正占用房间的 (起点, 终点, 来源覆盖项或 None)。
@@ -82,6 +83,7 @@ class Override:
     summary: str | None = None
     guest: str | None = None
     sequence: int = 0
+    room: "Room | None" = None  # 改时同时换房时的目标房间；None 表示沿用主事件房间
 
     @property
     def is_reschedule(self) -> bool:
@@ -121,9 +123,14 @@ class InternalArchive:
         raise KeyError(f"内档中没有 UID={uid} 的周期事件")
 
     def all_occupancy(self, horizon: datetime | None = None):
-        """本档全部有效占用 (room, start, end, series, override)。"""
+        """本档全部有效占用 (room, start, end, series, override)。
+
+        改时例外若同时换房，占用记在例外自己的目标房间上。
+        """
         out = []
         for s in self.series:
             for start, end, ov in s.effective_occurrences(horizon):
-                out.append((s.room, start, end, s, ov))
+                # 改时例外若同时换房，占用记在例外自己的目标房间上
+                room = ov.room if (ov is not None and ov.room is not None) else s.room
+                out.append((room, start, end, s, ov))
         return out
