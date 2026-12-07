@@ -24,6 +24,10 @@ def main(argv: list[str] | None = None) -> int:
         result = run_scenario(out)
         print(result)
         return 0
+    if argv[0] == "pipeline":
+        from .pipeline import run_pipeline
+        print(run_pipeline())
+        return 0
     print(__doc__)
     return 2
 
