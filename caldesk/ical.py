@@ -133,6 +133,8 @@ class ICalendarReader:
                               sequence=sequence)
                 if "SUMMARY" in props:
                     ov.summary = _unescape_text(props["SUMMARY"][2])
+                if "LOCATION" in props:
+                    ov.room_name = props["LOCATION"][2]
                 series.overrides.append(ov)
 
         # 主事件自带的 EXDATE
@@ -277,7 +279,8 @@ class ICalendarWriter:
             out.append(self._line(f"DTEND;{end_spec}"))
             summary = ov.summary or s.summary
             out.append(self._line(f"SUMMARY:{_escape_text(summary)}"))
-            out.append(self._line(f"LOCATION:{_escape_text(s.room.name)}"))
+            out.append(self._line(
+                f"LOCATION:{_escape_text(ov.room_name or s.room.name)}"))
         out.append("END:VEVENT\r\n")
         return "".join(out)
 

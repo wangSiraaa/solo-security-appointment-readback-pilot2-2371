@@ -7,7 +7,7 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from datetime import datetime
 
 from .time_utils import expand_weekly_rrule
@@ -46,10 +46,17 @@ class Series:
         return expand_weekly_rrule(self.start, self.rrule, horizon=horizon)
 
     def override_for(self, key: datetime) -> "Override | None":
-        for ov in self.overrides:
-            if ov.recurrence_id == key:
-                return ov
-        return None
+        """返回某原实例当前生效的例外。
+
+        同一原实例可以被连续合法改期多次（每次回条都已签署）；版本链中
+        *最后一次 accepted* 才是现行时间。历史 Override 全部保留在
+        ``self.overrides`` 中可查，这里按 SEQUENCE（追加顺序的单调序号）
+        取最新一条，避免外借公报退回第一次改期的过期时间。
+        """
+        matches = [ov for ov in self.overrides if ov.recurrence_id == key]
+        if not matches:
+            return None
+        return max(matches, key=lambda ov: (ov.sequence, self.overrides.index(ov)))
 
     def effective_occurrences(self, horizon: datetime | None = None):
         """展开为真正占用房间的 (起点, 终点, 来源覆盖项或 None)。
@@ -82,6 +89,7 @@ class Override:
     summary: str | None = None
     guest: str | None = None
     sequence: int = 0
+    room_name: str | None = None  # 改期时确认的目标房间；None 表示沿用主事件房间
 
     @property
     def is_reschedule(self) -> bool:
@@ -121,9 +129,17 @@ class InternalArchive:
         raise KeyError(f"内档中没有 UID={uid} 的周期事件")
 
     def all_occupancy(self, horizon: datetime | None = None):
-        """本档全部有效占用 (room, start, end, series, override)。"""
+        """本档全部有效占用 (room, start, end, series, override)。
+
+        改期例外若带确认过的目标房间，占用归到目标房间（D3）；否则沿用
+        周期主事件的房间。房间对象只取 ``name`` 参与汇总，故用
+        :func:`dataclasses.replace` 给出同名的有效房间视图。
+        """
         out = []
         for s in self.series:
             for start, end, ov in s.effective_occurrences(horizon):
-                out.append((s.room, start, end, s, ov))
+                room = s.room
+                if ov is not None and ov.room_name:
+                    room = replace(s.room, name=ov.room_name)
+                out.append((room, start, end, s, ov))
         return out

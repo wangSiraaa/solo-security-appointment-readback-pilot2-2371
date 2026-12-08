@@ -9,6 +9,8 @@
 * ``external``    : 外借匿名日历：只含连续占用区段，可在另一账户打开
 * ``policy``      : 提前安排周期与临时改约的代价/报价策略
 * ``notices``     : 订阅更新通知
+* ``bulletin``    : 忙闲公报的签名凭据、连续版本链、信任名册与离线同步端
+* ``bulletin_demo``: 题面三段情节的可执行走查（``python -m caldesk.cli bulletin``）
 """
 
 from .time_utils import NY, utc, local, as_utc, now_utc
@@ -16,6 +18,11 @@ from .model import Room, Series, Override, Receipt, InternalArchive
 from .booking import BookingEngine, BookingError, Quote
 from .external import ExternalLender
 from .ical import ICalendarReader, ICalendarWriter
+from .bulletin import (
+    BulletinAuthority, BulletinCredential, BulletinRejected, BulletinSlot,
+    DutyGrant, DutyRoster, LocalCommitment, PublicBulletinFeed, SyncNode,
+    TrustStore, TrustDelegation, REJECTION_CATALOG,
+)
 
 __all__ = [
     "NY",
@@ -34,4 +41,16 @@ __all__ = [
     "ExternalLender",
     "ICalendarReader",
     "ICalendarWriter",
+    "BulletinAuthority",
+    "BulletinCredential",
+    "BulletinRejected",
+    "BulletinSlot",
+    "DutyGrant",
+    "DutyRoster",
+    "LocalCommitment",
+    "PublicBulletinFeed",
+    "SyncNode",
+    "TrustStore",
+    "TrustDelegation",
+    "REJECTION_CATALOG",
 ]
