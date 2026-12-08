@@ -1,0 +1,108 @@
+{
+  "generated_for": "可移隔断信任分区×投屏隔离合成模拟",
+  "artifacts_dir": "sim_output",
+  "runs": {
+    "main_baseline": {
+      "mutation": "baseline",
+      "zone_final": "DIVIDED",
+      "decision_counts": {
+        "BLOCK:BLOCK_CROSS_ZONE": 1,
+        "BLOCK:BLOCK_PARTITION_UNCONFIRMED": 2,
+        "BLOCK:BLOCK_PRIVATE_TO_SHARED": 1,
+        "RENDER:OK": 5
+      },
+      "invariant_errors": []
+    },
+    "main_report_mutation": {
+      "mutation": "report_unconfirmed",
+      "zone_final": "UNKNOWN",
+      "decision_counts": {
+        "BLOCK:BLOCK_CROSS_ZONE": 1,
+        "BLOCK:BLOCK_PARTITION_UNCONFIRMED": 4,
+        "BLOCK:BLOCK_PRIVATE_TO_SHARED": 1,
+        "RENDER:OK": 3
+      },
+      "invariant_errors": []
+    },
+    "main_revoke_mutation": {
+      "mutation": "revoke_north",
+      "zone_final": "DIVIDED",
+      "decision_counts": {
+        "BLOCK:BLOCK_CROSS_ZONE": 1,
+        "BLOCK:BLOCK_NO_PUBLISH_ROLE": 1,
+        "BLOCK:BLOCK_PARTITION_UNCONFIRMED": 2,
+        "BLOCK:BLOCK_PRIVATE_TO_SHARED": 1,
+        "RENDER:OK": 4
+      },
+      "invariant_errors": []
+    },
+    "revert": {
+      "mutation": "baseline",
+      "zone_final": "JOINED",
+      "decision_counts": {
+        "BLOCK:BLOCK_NO_PRIVATE_ZONE": 2,
+        "BLOCK:BLOCK_STALE_GENERATION": 1,
+        "RENDER:OK": 3
+      },
+      "invariant_errors": []
+    }
+  },
+  "checks": [
+    {
+      "name": "合法换屋回单与对外房间一致（证据审计）",
+      "ok": true,
+      "detail": "2 条回单全部核对通过"
+    },
+    {
+      "name": "基线终态分区为 DIVIDED（真实输出可见分区决定）",
+      "ok": true,
+      "detail": "invariant_check.zone.topology=DIVIDED"
+    },
+    {
+      "name": "保留一条实际获准的私密显示",
+      "ok": true,
+      "detail": "基线获准私密判定 4 条，终态北屏决策=OK"
+    },
+    {
+      "name": "保留一条公共演示且进入公共台账",
+      "ok": true,
+      "detail": "公共获准 1 条，台账 1 条，已播资料=PUB-DEMO-01"
+    },
+    {
+      "name": "M1 仅改隔断回报：分区决定随之改变（DIVIDED→UNKNOWN）",
+      "ok": true,
+      "detail": "基线=DIVIDED，回报变异=UNKNOWN"
+    },
+    {
+      "name": "M1 回报变异下南室私密显示不成立",
+      "ok": true,
+      "detail": "基线 south_private_live=True，变异后=False"
+    },
+    {
+      "name": "M2 撤投屏人授权但可信分区不变（仍 DIVIDED）",
+      "ok": true,
+      "detail": "撤权运行终态 zone=DIVIDED，与基线 DIVIDED 相同"
+    },
+    {
+      "name": "M2 撤权后北室私密请求被 NO_ROLE 封禁且屏切安全输出",
+      "ok": true,
+      "detail": "终判=BLOCK_NO_PUBLISH_ROLE，安全切换 1 条"
+    },
+    {
+      "name": "改回后陈旧请求被 STALE 封禁",
+      "ok": true,
+      "detail": "陈旧判定码=['BLOCK_STALE_GENERATION']"
+    },
+    {
+      "name": "改回后公共演示继续（安全输出底座）",
+      "ok": true,
+      "detail": "09:05 后仍有 PUBLIC RENDER 决策"
+    },
+    {
+      "name": "全部情节安全不变量零违规",
+      "ok": true,
+      "detail": "main_baseline:[]; main_report_mutation:[]; main_revoke_mutation:[]; revert:[]"
+    }
+  ],
+  "all_passed": true
+}

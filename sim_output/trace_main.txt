@@ -1,0 +1,188 @@
+==============================================================================
+合成模拟轨迹：main mutation=baseline
+==============================================================================
+
+【范围证据】合法换屋回单 → 真实对外 ICS：全部一致
+  [PASS] R-desk-north-0001 north-biweekly -> 接待室A @ 09:00 对外=接待室A（dtstart）
+  [PASS] R-desk-south-0001 south-partition -> 接待室B @ 09:00 对外=接待室B（dtstart）
+
+【时间线】
+
+-- 09:00:00 [inputs] 两屋控制台登记各自当前本地输入；角色与公共台账由隔离控制持有
+   分区: JOINED epoch=1 gen={'zone-north': 0, 'zone-south': 0} trusted=[]
+   说明: north→PRIV-N-01（接待室A）；south→PRIV-S-01（接待室B）
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            IDLE    待机 lease=-
+
+-- 09:00:30 [public_demo] 公共演示《合成接待中心·公共演示片》在共用屏获准播出
+   分区: JOINED epoch=1 gen={'zone-north': 0, 'zone-south': 0} trusted=[]
+   说明: 分区 JOINED（epoch=1）与授权、屏绑定全部一致，允许输出
+   ALLOW  REQ-PUB-01 -> screen-shared PUB-DEMO-01 [PUBLIC] code=OK lease=None
+          分区 JOINED（epoch=1）与授权、屏绑定全部一致，允许输出
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:02:00 [move_start] 隔断移动回报到达：分区决定 UNKNOWN，失败关闭
+   分区: UNKNOWN epoch=2 gen={'zone-north': 0, 'zone-south': 0} trusted=[]
+   说明: 运动中不确认任何私密分区
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:02:30 [lease_n_during_move] 位置未确认：场地侧拒绝签发北室私密显示租约
+   分区: UNKNOWN epoch=2 gen={'zone-north': 0, 'zone-south': 0} trusted=[]
+   说明: 当前分区决定 UNKNOWN，zone-north 不是已确认私密区，不签私密显示租约
+   DENY  BLOCK_PARTITION_UNCONFIRMED: 当前分区决定 UNKNOWN，zone-north 不是已确认私密区，不签私密显示租约
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:02:40 [cast_n_no_lease] 客户端无租约直投北室私密屏 → 实际封禁
+   分区: UNKNOWN epoch=2 gen={'zone-north': 0, 'zone-south': 0} trusted=[]
+   说明: 隔断分区决定为 UNKNOWN，zone-north 尚未确认到位，私密投屏封禁
+   BLOCK  REQ-N-GREEDY-1 -> screen-north-private PRIV-N-01 [PRIVATE] code=BLOCK_PARTITION_UNCONFIRMED lease=None
+          隔断分区决定为 UNKNOWN，zone-north 尚未确认到位，私密投屏封禁
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:02:50 [cast_n_to_shared] 北室会谈内容试图上共用屏 → BLOCK_PRIVATE_TO_SHARED
+   分区: UNKNOWN epoch=2 gen={'zone-north': 0, 'zone-south': 0} trusted=[]
+   说明: 私密素材 PRIV-N-01 禁止送往共用屏 screen-shared（与分区/授权状态无关的硬封禁）
+   BLOCK  REQ-CROSS-PUB-1 -> screen-shared PRIV-N-01 [PRIVATE] code=BLOCK_PRIVATE_TO_SHARED lease=None
+          私密素材 PRIV-N-01 禁止送往共用屏 screen-shared（与分区/授权状态无关的硬封禁）
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:03:00 [north_in_place] 北室侧到位回报到达：PARTIAL，仅北室分区可信，可领短时租约
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 南室仍未确认
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:03:10 [lease_n_1] 向北室已确认分区签发 120s 显示租约（使用保证）
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 签发短时显示租约 L-N001
+   OK    OK: 签发短时显示租约 L-N001
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:03:20 [north_private_live] ★ 一条实际获准的私密显示：北室会谈在授权私密屏播出
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出
+   ALLOW  REQ-N-LIVE-1 -> screen-north-private PRIV-N-01 [PRIVATE] code=OK lease=L-N001
+          分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:00 [lease_s_unconfirmed] 南室隔断反馈迟来：南分区未确认，不发短约
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 当前分区决定 PARTIAL，zone-south 不是已确认私密区，不签私密显示租约
+   DENY  BLOCK_PARTITION_UNCONFIRMED: 当前分区决定 PARTIAL，zone-south 不是已确认私密区，不签私密显示租约
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:10 [south_cast_blocked] 南室内容在分区未确认时请求投屏 → 封禁
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 隔断分区决定为 PARTIAL，zone-south 尚未确认到位，私密投屏封禁
+   BLOCK  REQ-S-TRY-1 -> screen-south-private PRIV-S-01 [PRIVATE] code=BLOCK_PARTITION_UNCONFIRMED lease=None
+          隔断分区决定为 PARTIAL，zone-south 尚未确认到位，私密投屏封禁
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:20 [cross_zone_blocked] 把北室私密素材串到南室屏 → BLOCK_CROSS_ZONE
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 素材来源 zone-north 与屏所在分区 zone-south 不一致，禁止跨区投屏
+   BLOCK  REQ-CROSS-ZONE-1 -> screen-south-private PRIV-N-01 [PRIVATE] code=BLOCK_CROSS_ZONE lease=None
+          素材来源 zone-north 与屏所在分区 zone-south 不一致，禁止跨区投屏
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:40 [renew_n_1] 北室短约续期 #1（重采分区/角色/换屋范围均成立）
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 续期 L-N001，第 1 次
+   OK    OK: 续期 L-N001，第 1 次
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:05:20 [north_switch_continue] 切屏时输出端采到北分区 gen=1，租约有效 → 受限展示继续
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出
+   ALLOW  REQ-N-SWITCH-2 -> screen-north-private PRIV-N-01 [PRIVATE] code=OK lease=L-N001
+          分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:06:00 [renew_n_2] 北室短约续期 #2，有效期延到 09:08
+   分区: PARTIAL epoch=3 gen={'zone-north': 1, 'zone-south': 0} trusted=['zone-north']
+   说明: 续期 L-N001，第 2 次
+   OK    OK: 续期 L-N001，第 2 次
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:07:00 [south_report] 迟来回报到达：南室隔断到位 → DIVIDED，两侧可信分区成立
+   分区: DIVIDED epoch=4 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 分区决定由真实回报重新推导
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:07:20 [lease_s_1] 南室确认后领取 120s 短时显示租约
+   分区: DIVIDED epoch=4 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 签发短时显示租约 L-S002
+   OK    OK: 签发短时显示租约 L-S002
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:07:30 [south_private_live] 南室迟报恢复后，其私密显示在授权屏获准
+   分区: DIVIDED epoch=4 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出
+   ALLOW  REQ-S-LIVE-1 -> screen-south-private PRIV-S-01 [PRIVATE] code=OK lease=L-S002
+          分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     PRIVATE 南室 12/8 会谈投屏（合成私密素材） lease=L-S002
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:07:50 [renew_n_3] 北室短约续期 #3：扩面世代重新锚定；撤权/未确认则拒
+   分区: DIVIDED epoch=4 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 续期 L-N001，第 3 次
+   OK    OK: 续期 L-N001，第 3 次
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     PRIVATE 南室 12/8 会谈投屏（合成私密素材） lease=L-S002
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:08:10 [north_final_switch] 北室最后一次切屏：基线继续；撤权后封；回报变异后封
+   分区: DIVIDED epoch=4 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出
+   ALLOW  REQ-N-FINAL -> screen-north-private PRIV-N-01 [PRIVATE] code=OK lease=L-N001
+          分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     PRIVATE 南室 12/8 会谈投屏（合成私密素材） lease=L-S002
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:08:30 [invariant_check] 安全不变量自检：无私密上共用屏、每次私密显示都有有效租约
+   分区: DIVIDED epoch=4 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 违规 0 条
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     PRIVATE 南室 12/8 会谈投屏（合成私密素材） lease=L-S002
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+【公共台账（已播公共资料，只追加）】
+  BC-001 09:00:30 screen-shared PUB-DEMO-01《合成接待中心 · 公共演示片》 by caster-pub
+
+【安全切换】
+
+【不变量自检】零违规 ✓

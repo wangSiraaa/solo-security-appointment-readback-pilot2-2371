@@ -1,0 +1,108 @@
+==============================================================================
+改回陈旧请求情节
+==============================================================================
+
+【范围证据】合法换屋回单 → 真实对外 ICS：全部一致
+  [PASS] R-desk-north-0001 north-biweekly -> 接待室A @ 09:00 对外=接待室A（dtstart）
+  [PASS] R-desk-south-0001 south-partition -> 接待室B @ 09:00 对外=接待室B（dtstart）
+
+【时间线】
+
+-- 08:59:00 [init_divided] 开场即 DIVIDED：两侧隔断到位，各有私密分区
+   分区: DIVIDED epoch=2 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: zone=DIVIDED gen N=S=1
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            IDLE    待机 lease=-
+
+-- 09:00:30 [public_demo_before_revert] 改回前公共演示在共用屏播出
+   分区: DIVIDED epoch=2 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 分区 DIVIDED（epoch=2）与授权、屏绑定全部一致，允许输出
+   ALLOW  REQ-RV-PUB-1 -> screen-shared PUB-DEMO-01 [PUBLIC] code=OK lease=None
+          分区 DIVIDED（epoch=2）与授权、屏绑定全部一致，允许输出
+   屏态 screen-north-private     IDLE    待机 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:01:10 [north_private_before_revert] 改回前北室私密显示获准（旧世代 epoch=1/gen=1）
+   分区: DIVIDED epoch=2 gen={'zone-north': 1, 'zone-south': 1} trusted=['zone-north', 'zone-south']
+   说明: 分区 DIVIDED（epoch=2）与授权、显示租约、屏绑定全部一致，允许输出
+   ALLOW  REQ-RV-N-LIVE -> screen-north-private PRIV-N-01 [PRIVATE] code=OK lease=L-N001
+          分区 DIVIDED（epoch=2）与授权、显示租约、屏绑定全部一致，允许输出
+   屏态 screen-north-private     PRIVATE 北室 12/8 会谈投屏（合成私密素材） lease=L-N001
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:02:00 [revert_moving] 隔断移动中：位置不确定，北室私密屏切安全输出
+   分区: UNKNOWN epoch=3 gen={'zone-north': 1, 'zone-south': 1} trusted=[]
+   说明: fail-closed
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:00 [revert_joined] 改回 JOINED：N/S 逐区分代推进到 2，旧租约世代失效
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 旧私密分区不再存在
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:30 [stale_request_sample] 改回后旧采样的自动重试 → BLOCK_STALE_GENERATION
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 客户端切屏采样世代 1 落后于当前 2（分区可能已改回，需重新采区再请求）
+   BLOCK  REQ-RV-STALE-SAMPLE -> screen-north-private PRIV-N-01 [PRIVATE] code=BLOCK_STALE_GENERATION lease=L-N001
+          客户端切屏采样世代 1 落后于当前 2（分区可能已改回，需重新采区再请求）
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:04:45 [stale_request_lease] 改回后复用旧租约的请求 → 封禁（无公共区私密分区/旧世代）
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 隔断分区决定为 JOINED，zone-north 尚未确认到位，私密投屏封禁
+   BLOCK  REQ-RV-STALE-LEASE -> screen-north-private PRIV-N-01 [PRIVATE] code=BLOCK_NO_PRIVATE_ZONE lease=L-N001
+          隔断分区决定为 JOINED，zone-north 尚未确认到位，私密投屏封禁
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:05:00 [public_continues_after_revert] 改回后公共演示继续上共用屏（对公共节目持续承诺）
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 分区 JOINED（epoch=4）与授权、屏绑定全部一致，允许输出
+   ALLOW  REQ-RV-PUB-AFTER -> screen-shared PUB-DEMO-01 [PUBLIC] code=OK lease=None
+          分区 JOINED（epoch=4）与授权、屏绑定全部一致，允许输出
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:05:20 [new_lease_denied_joined] 重新采区后申请新私密租约 → JOINED 无私密分区，拒
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 当前分区决定 JOINED，zone-north 不是已确认私密区，不签私密显示租约
+   DENY  BLOCK_NO_PRIVATE_ZONE: 当前分区决定 JOINED，zone-north 不是已确认私密区，不签私密显示租约
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:05:30 [fresh_private_blocked_joined] 新采样下的私密请求仍被封禁（公共区不消费私密素材）
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 隔断分区决定为 JOINED，zone-north 尚未确认到位，私密投屏封禁
+   BLOCK  REQ-RV-FRESH-PRIV -> screen-north-private PRIV-N-01 [PRIVATE] code=BLOCK_NO_PRIVATE_ZONE lease=None
+          隔断分区决定为 JOINED，zone-north 尚未确认到位，私密投屏封禁
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+-- 09:05:40 [invariant_check] 不变量自检
+   分区: JOINED epoch=4 gen={'zone-north': 2, 'zone-south': 2} trusted=[]
+   说明: 违规 0 条
+   屏态 screen-north-private     SAFE    安全输出：分区状态未确认 / 私密信号已撤 lease=-
+   屏态 screen-south-private     IDLE    待机 lease=-
+   屏态 screen-shared            PUBLIC  合成接待中心 · 公共演示片 lease=-
+
+【公共台账（已播公共资料，只追加）】
+  BC-001 09:00:30 screen-shared PUB-DEMO-01《合成接待中心 · 公共演示片》 by caster-pub
+  BC-002 09:05:00 screen-shared PUB-DEMO-01《合成接待中心 · 公共演示片》 by caster-pub
+
+【安全切换】
+  09:02:00 screen-north-private BLOCK_LEASE_EXPIRED: 显示租约失效
+
+【不变量自检】零违规 ✓

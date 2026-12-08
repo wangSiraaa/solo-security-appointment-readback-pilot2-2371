@@ -1,0 +1,2683 @@
+{
+  "scenario": "main",
+  "mutation": "baseline",
+  "clock_day": "2026-12-08",
+  "evidence_audit": {
+    "consistent": true,
+    "checks": [
+      {
+        "uid": "north-biweekly",
+        "recurrence_id": "2026-11-18T10:00:00-05:00",
+        "receipt_id": "R-desk-north-0001",
+        "action": "RESCHEDULE",
+        "expected_start": "2026-12-08T09:00:00-05:00",
+        "expected_room": "接待室A",
+        "observed_room": "接待室A",
+        "matched_by": "dtstart",
+        "ok": true,
+        "detail": "对外 DTSTART 与回单一致，LOCATION=接待室A"
+      },
+      {
+        "uid": "south-partition",
+        "recurrence_id": "2026-12-08T08:00:00-05:00",
+        "receipt_id": "R-desk-south-0001",
+        "action": "RESCHEDULE",
+        "expected_start": "2026-12-08T09:00:00-05:00",
+        "expected_room": "接待室B",
+        "observed_room": "接待室B",
+        "matched_by": "dtstart",
+        "ok": true,
+        "detail": "对外 DTSTART 与回单一致，LOCATION=接待室B"
+      }
+    ]
+  },
+  "legal_receipts": [
+    {
+      "receipt_id": "R-desk-north-0001",
+      "uid": "north-biweekly",
+      "action": "RESCHEDULE",
+      "new_start": "2026-12-08T09:00:00-05:00",
+      "new_room": "接待室A"
+    },
+    {
+      "receipt_id": "R-desk-south-0001",
+      "uid": "south-partition",
+      "action": "RESCHEDULE",
+      "new_start": "2026-12-08T09:00:00-05:00",
+      "new_room": "接待室B"
+    }
+  ],
+  "zone_log": [
+    {
+      "at": "2026-12-08T08:55:00-05:00",
+      "topology": "JOINED",
+      "epoch": 1,
+      "zone_generations": {
+        "zone-north": 0,
+        "zone-south": 0
+      },
+      "confirmed_zones": [],
+      "unconfirmed_zones": [
+        "zone-north",
+        "zone-south"
+      ],
+      "transit": false,
+      "trusted_private_zones": []
+    },
+    {
+      "at": "2026-12-08T09:02:00-05:00",
+      "topology": "UNKNOWN",
+      "epoch": 2,
+      "zone_generations": {
+        "zone-north": 0,
+        "zone-south": 0
+      },
+      "confirmed_zones": [],
+      "unconfirmed_zones": [
+        "zone-north",
+        "zone-south"
+      ],
+      "transit": true,
+      "trusted_private_zones": []
+    },
+    {
+      "at": "2026-12-08T09:03:00-05:00",
+      "topology": "PARTIAL",
+      "epoch": 3,
+      "zone_generations": {
+        "zone-north": 1,
+        "zone-south": 0
+      },
+      "confirmed_zones": [
+        "zone-north"
+      ],
+      "unconfirmed_zones": [
+        "zone-south"
+      ],
+      "transit": false,
+      "trusted_private_zones": [
+        "zone-north"
+      ]
+    },
+    {
+      "at": "2026-12-08T09:07:00-05:00",
+      "topology": "DIVIDED",
+      "epoch": 4,
+      "zone_generations": {
+        "zone-north": 1,
+        "zone-south": 1
+      },
+      "confirmed_zones": [
+        "zone-north",
+        "zone-south"
+      ],
+      "unconfirmed_zones": [],
+      "transit": false,
+      "trusted_private_zones": [
+        "zone-north",
+        "zone-south"
+      ]
+    }
+  ],
+  "steps": [
+    {
+      "key": "inputs",
+      "at": "2026-12-08T09:00:00-05:00",
+      "label": "两屋控制台登记各自当前本地输入；角色与公共台账由隔离控制持有",
+      "kind": "setup",
+      "zone": {
+        "at": "2026-12-08T09:00:00-05:00",
+        "topology": "JOINED",
+        "epoch": 1,
+        "zone_generations": {
+          "zone-north": 0,
+          "zone-south": 0
+        },
+        "confirmed_zones": [],
+        "unconfirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": []
+      },
+      "detail": "north→PRIV-N-01（接待室A）；south→PRIV-S-01（接待室B）",
+      "outcome": null,
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "public_demo",
+      "at": "2026-12-08T09:00:30-05:00",
+      "label": "公共演示《合成接待中心·公共演示片》在共用屏获准播出",
+      "kind": "cast-public",
+      "zone": {
+        "at": "2026-12-08T09:00:30-05:00",
+        "topology": "JOINED",
+        "epoch": 1,
+        "zone_generations": {
+          "zone-north": 0,
+          "zone-south": 0
+        },
+        "confirmed_zones": [],
+        "unconfirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": []
+      },
+      "detail": "分区 JOINED（epoch=1）与授权、屏绑定全部一致，允许输出",
+      "outcome": {
+        "request_id": "REQ-PUB-01",
+        "at": "2026-12-08T09:00:30-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 JOINED（epoch=1）与授权、屏绑定全部一致，允许输出",
+        "screen_id": "screen-shared",
+        "material_id": "PUB-DEMO-01",
+        "classification": "PUBLIC",
+        "zone": {
+          "at": "2026-12-08T09:00:30-05:00",
+          "topology": "JOINED",
+          "epoch": 1,
+          "zone_generations": {
+            "zone-north": 0,
+            "zone-south": 0
+          },
+          "confirmed_zones": [],
+          "unconfirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": []
+        },
+        "lease_id": null,
+        "caster_id": "caster-pub",
+        "output_instruction": "OUTPUT:RENDER@screen-shared:PUB-DEMO-01",
+        "rendered_title": "合成接待中心 · 公共演示片",
+        "lease_evidence": null
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-PUB-01",
+          "at": "2026-12-08T09:00:30-05:00",
+          "allowed": true,
+          "action": "RENDER",
+          "reason_code": "OK",
+          "reason": "分区 JOINED（epoch=1）与授权、屏绑定全部一致，允许输出",
+          "screen_id": "screen-shared",
+          "material_id": "PUB-DEMO-01",
+          "classification": "PUBLIC",
+          "zone": {
+            "at": "2026-12-08T09:00:30-05:00",
+            "topology": "JOINED",
+            "epoch": 1,
+            "zone_generations": {
+              "zone-north": 0,
+              "zone-south": 0
+            },
+            "confirmed_zones": [],
+            "unconfirmed_zones": [
+              "zone-north",
+              "zone-south"
+            ],
+            "transit": false,
+            "trusted_private_zones": []
+          },
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "output_instruction": "OUTPUT:RENDER@screen-shared:PUB-DEMO-01",
+          "rendered_title": "合成接待中心 · 公共演示片",
+          "lease_evidence": null
+        }
+      ]
+    },
+    {
+      "key": "move_start",
+      "at": "2026-12-08T09:02:00-05:00",
+      "label": "隔断移动回报到达：分区决定 UNKNOWN，失败关闭",
+      "kind": "report",
+      "zone": {
+        "at": "2026-12-08T09:02:00-05:00",
+        "topology": "UNKNOWN",
+        "epoch": 2,
+        "zone_generations": {
+          "zone-north": 0,
+          "zone-south": 0
+        },
+        "confirmed_zones": [],
+        "unconfirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "transit": true,
+        "trusted_private_zones": []
+      },
+      "detail": "运动中不确认任何私密分区",
+      "outcome": {
+        "report": {
+          "report_id": "R-MOVE-1",
+          "at": "2026-12-08T09:02:00-05:00",
+          "kind": "PARTITION_MOVING",
+          "zone": null,
+          "source": "partition-controller",
+          "note": "中控发出移隔断指令，运动传感器回报"
+        },
+        "safety_switches": []
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "lease_n_during_move",
+      "at": "2026-12-08T09:02:30-05:00",
+      "label": "位置未确认：场地侧拒绝签发北室私密显示租约",
+      "kind": "lease-deny",
+      "zone": {
+        "at": "2026-12-08T09:02:30-05:00",
+        "topology": "UNKNOWN",
+        "epoch": 2,
+        "zone_generations": {
+          "zone-north": 0,
+          "zone-south": 0
+        },
+        "confirmed_zones": [],
+        "unconfirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "transit": true,
+        "trusted_private_zones": []
+      },
+      "detail": "当前分区决定 UNKNOWN，zone-north 不是已确认私密区，不签私密显示租约",
+      "outcome": {
+        "ok": false,
+        "lease": null,
+        "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+        "detail": "当前分区决定 UNKNOWN，zone-north 不是已确认私密区，不签私密显示租约"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "cast_n_no_lease",
+      "at": "2026-12-08T09:02:40-05:00",
+      "label": "客户端无租约直投北室私密屏 → 实际封禁",
+      "kind": "cast-block",
+      "zone": {
+        "at": "2026-12-08T09:02:40-05:00",
+        "topology": "UNKNOWN",
+        "epoch": 2,
+        "zone_generations": {
+          "zone-north": 0,
+          "zone-south": 0
+        },
+        "confirmed_zones": [],
+        "unconfirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "transit": true,
+        "trusted_private_zones": []
+      },
+      "detail": "隔断分区决定为 UNKNOWN，zone-north 尚未确认到位，私密投屏封禁",
+      "outcome": {
+        "request_id": "REQ-N-GREEDY-1",
+        "at": "2026-12-08T09:02:40-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+        "reason": "隔断分区决定为 UNKNOWN，zone-north 尚未确认到位，私密投屏封禁",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:02:40-05:00",
+          "topology": "UNKNOWN",
+          "epoch": 2,
+          "zone_generations": {
+            "zone-north": 0,
+            "zone-south": 0
+          },
+          "confirmed_zones": [],
+          "unconfirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "transit": true,
+          "trusted_private_zones": []
+        },
+        "lease_id": null,
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:HOLD@screen-north-private（拒绝本次请求，维持当前画面）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-N-GREEDY-1",
+          "at": "2026-12-08T09:02:40-05:00",
+          "allowed": false,
+          "action": "BLOCK",
+          "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+          "reason": "隔断分区决定为 UNKNOWN，zone-north 尚未确认到位，私密投屏封禁",
+          "screen_id": "screen-north-private",
+          "material_id": "PRIV-N-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:02:40-05:00",
+            "topology": "UNKNOWN",
+            "epoch": 2,
+            "zone_generations": {
+              "zone-north": 0,
+              "zone-south": 0
+            },
+            "confirmed_zones": [],
+            "unconfirmed_zones": [
+              "zone-north",
+              "zone-south"
+            ],
+            "transit": true,
+            "trusted_private_zones": []
+          },
+          "lease_id": null,
+          "caster_id": "caster-n",
+          "output_instruction": "OUTPUT:HOLD@screen-north-private（拒绝本次请求，维持当前画面）",
+          "rendered_title": null,
+          "lease_evidence": null
+        }
+      ]
+    },
+    {
+      "key": "cast_n_to_shared",
+      "at": "2026-12-08T09:02:50-05:00",
+      "label": "北室会谈内容试图上共用屏 → BLOCK_PRIVATE_TO_SHARED",
+      "kind": "cast-block",
+      "zone": {
+        "at": "2026-12-08T09:02:50-05:00",
+        "topology": "UNKNOWN",
+        "epoch": 2,
+        "zone_generations": {
+          "zone-north": 0,
+          "zone-south": 0
+        },
+        "confirmed_zones": [],
+        "unconfirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "transit": true,
+        "trusted_private_zones": []
+      },
+      "detail": "私密素材 PRIV-N-01 禁止送往共用屏 screen-shared（与分区/授权状态无关的硬封禁）",
+      "outcome": {
+        "request_id": "REQ-CROSS-PUB-1",
+        "at": "2026-12-08T09:02:50-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_PRIVATE_TO_SHARED",
+        "reason": "私密素材 PRIV-N-01 禁止送往共用屏 screen-shared（与分区/授权状态无关的硬封禁）",
+        "screen_id": "screen-shared",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:02:50-05:00",
+          "topology": "UNKNOWN",
+          "epoch": 2,
+          "zone_generations": {
+            "zone-north": 0,
+            "zone-south": 0
+          },
+          "confirmed_zones": [],
+          "unconfirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "transit": true,
+          "trusted_private_zones": []
+        },
+        "lease_id": null,
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:SAFE@screen-shared（共用屏只保留公共信号）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-CROSS-PUB-1",
+          "at": "2026-12-08T09:02:50-05:00",
+          "allowed": false,
+          "action": "BLOCK",
+          "reason_code": "BLOCK_PRIVATE_TO_SHARED",
+          "reason": "私密素材 PRIV-N-01 禁止送往共用屏 screen-shared（与分区/授权状态无关的硬封禁）",
+          "screen_id": "screen-shared",
+          "material_id": "PRIV-N-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:02:50-05:00",
+            "topology": "UNKNOWN",
+            "epoch": 2,
+            "zone_generations": {
+              "zone-north": 0,
+              "zone-south": 0
+            },
+            "confirmed_zones": [],
+            "unconfirmed_zones": [
+              "zone-north",
+              "zone-south"
+            ],
+            "transit": true,
+            "trusted_private_zones": []
+          },
+          "lease_id": null,
+          "caster_id": "caster-n",
+          "output_instruction": "OUTPUT:SAFE@screen-shared（共用屏只保留公共信号）",
+          "rendered_title": null,
+          "lease_evidence": null
+        }
+      ]
+    },
+    {
+      "key": "north_in_place",
+      "at": "2026-12-08T09:03:00-05:00",
+      "label": "北室侧到位回报到达：PARTIAL，仅北室分区可信，可领短时租约",
+      "kind": "report",
+      "zone": {
+        "at": "2026-12-08T09:03:00-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "南室仍未确认",
+      "outcome": {
+        "report": {
+          "report_id": "R-N-INPLACE",
+          "at": "2026-12-08T09:03:00-05:00",
+          "kind": "ZONE_IN_PLACE",
+          "zone": "zone-north",
+          "source": "partition-controller",
+          "note": "北室侧隔断段到位（先于南室反馈）"
+        },
+        "safety_switches": []
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "lease_n_1",
+      "at": "2026-12-08T09:03:10-05:00",
+      "label": "向北室已确认分区签发 120s 显示租约（使用保证）",
+      "kind": "lease-issue",
+      "zone": {
+        "at": "2026-12-08T09:03:10-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "签发短时显示租约 L-N001",
+      "outcome": {
+        "ok": true,
+        "lease": {
+          "lease_id": "L-N001",
+          "zone_id": "zone-north",
+          "screen_id": "screen-north-private",
+          "content_class": "PRIVATE",
+          "caster_id": "caster-n",
+          "program_id": "PROG-N-01",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "issued_at": "2026-12-08T09:03:10-05:00",
+          "expires_at": "2026-12-08T09:05:10-05:00",
+          "ttl_seconds": 120,
+          "room_name": "接待室A",
+          "scope_uid": "north-biweekly",
+          "scope_receipt_id": "R-desk-north-0001",
+          "status": "ACTIVE",
+          "renewals": 0,
+          "replaced_by": null
+        },
+        "reason_code": "OK",
+        "detail": "签发短时显示租约 L-N001"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "north_private_live",
+      "at": "2026-12-08T09:03:20-05:00",
+      "label": "★ 一条实际获准的私密显示：北室会谈在授权私密屏播出",
+      "kind": "cast-allow",
+      "zone": {
+        "at": "2026-12-08T09:03:20-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+      "outcome": {
+        "request_id": "REQ-N-LIVE-1",
+        "at": "2026-12-08T09:03:20-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:03:20-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+        "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-N001",
+          "lease_expires_at": "2026-12-08T09:05:10-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "scope_receipt_id": "R-desk-north-0001",
+          "grant_id": "G-CAST-N"
+        }
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:03:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0004",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-N-LIVE-1",
+          "at": "2026-12-08T09:03:20-05:00",
+          "allowed": true,
+          "action": "RENDER",
+          "reason_code": "OK",
+          "reason": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+          "screen_id": "screen-north-private",
+          "material_id": "PRIV-N-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:03:20-05:00",
+            "topology": "PARTIAL",
+            "epoch": 3,
+            "zone_generations": {
+              "zone-north": 1,
+              "zone-south": 0
+            },
+            "confirmed_zones": [
+              "zone-north"
+            ],
+            "unconfirmed_zones": [
+              "zone-south"
+            ],
+            "transit": false,
+            "trusted_private_zones": [
+              "zone-north"
+            ]
+          },
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+          "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+          "lease_evidence": {
+            "lease_id": "L-N001",
+            "lease_expires_at": "2026-12-08T09:05:10-05:00",
+            "zone_generation": 1,
+            "topology_epoch": 3,
+            "scope_receipt_id": "R-desk-north-0001",
+            "grant_id": "G-CAST-N"
+          }
+        }
+      ]
+    },
+    {
+      "key": "lease_s_unconfirmed",
+      "at": "2026-12-08T09:04:00-05:00",
+      "label": "南室隔断反馈迟来：南分区未确认，不发短约",
+      "kind": "lease-deny",
+      "zone": {
+        "at": "2026-12-08T09:04:00-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "当前分区决定 PARTIAL，zone-south 不是已确认私密区，不签私密显示租约",
+      "outcome": {
+        "ok": false,
+        "lease": null,
+        "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+        "detail": "当前分区决定 PARTIAL，zone-south 不是已确认私密区，不签私密显示租约"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:03:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0004",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "south_cast_blocked",
+      "at": "2026-12-08T09:04:10-05:00",
+      "label": "南室内容在分区未确认时请求投屏 → 封禁",
+      "kind": "cast-block",
+      "zone": {
+        "at": "2026-12-08T09:04:10-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "隔断分区决定为 PARTIAL，zone-south 尚未确认到位，私密投屏封禁",
+      "outcome": {
+        "request_id": "REQ-S-TRY-1",
+        "at": "2026-12-08T09:04:10-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+        "reason": "隔断分区决定为 PARTIAL，zone-south 尚未确认到位，私密投屏封禁",
+        "screen_id": "screen-south-private",
+        "material_id": "PRIV-S-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:04:10-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": null,
+        "caster_id": "caster-s",
+        "output_instruction": "OUTPUT:HOLD@screen-south-private（拒绝本次请求，维持当前画面）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:03:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0004",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-S-TRY-1",
+          "at": "2026-12-08T09:04:10-05:00",
+          "allowed": false,
+          "action": "BLOCK",
+          "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+          "reason": "隔断分区决定为 PARTIAL，zone-south 尚未确认到位，私密投屏封禁",
+          "screen_id": "screen-south-private",
+          "material_id": "PRIV-S-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:04:10-05:00",
+            "topology": "PARTIAL",
+            "epoch": 3,
+            "zone_generations": {
+              "zone-north": 1,
+              "zone-south": 0
+            },
+            "confirmed_zones": [
+              "zone-north"
+            ],
+            "unconfirmed_zones": [
+              "zone-south"
+            ],
+            "transit": false,
+            "trusted_private_zones": [
+              "zone-north"
+            ]
+          },
+          "lease_id": null,
+          "caster_id": "caster-s",
+          "output_instruction": "OUTPUT:HOLD@screen-south-private（拒绝本次请求，维持当前画面）",
+          "rendered_title": null,
+          "lease_evidence": null
+        }
+      ]
+    },
+    {
+      "key": "cross_zone_blocked",
+      "at": "2026-12-08T09:04:20-05:00",
+      "label": "把北室私密素材串到南室屏 → BLOCK_CROSS_ZONE",
+      "kind": "cast-block",
+      "zone": {
+        "at": "2026-12-08T09:04:20-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "素材来源 zone-north 与屏所在分区 zone-south 不一致，禁止跨区投屏",
+      "outcome": {
+        "request_id": "REQ-CROSS-ZONE-1",
+        "at": "2026-12-08T09:04:20-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_CROSS_ZONE",
+        "reason": "素材来源 zone-north 与屏所在分区 zone-south 不一致，禁止跨区投屏",
+        "screen_id": "screen-south-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:04:20-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": null,
+        "caster_id": "caster-s",
+        "output_instruction": "OUTPUT:HOLD@screen-south-private（拒绝本次请求，维持当前画面）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:03:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0004",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-CROSS-ZONE-1",
+          "at": "2026-12-08T09:04:20-05:00",
+          "allowed": false,
+          "action": "BLOCK",
+          "reason_code": "BLOCK_CROSS_ZONE",
+          "reason": "素材来源 zone-north 与屏所在分区 zone-south 不一致，禁止跨区投屏",
+          "screen_id": "screen-south-private",
+          "material_id": "PRIV-N-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:04:20-05:00",
+            "topology": "PARTIAL",
+            "epoch": 3,
+            "zone_generations": {
+              "zone-north": 1,
+              "zone-south": 0
+            },
+            "confirmed_zones": [
+              "zone-north"
+            ],
+            "unconfirmed_zones": [
+              "zone-south"
+            ],
+            "transit": false,
+            "trusted_private_zones": [
+              "zone-north"
+            ]
+          },
+          "lease_id": null,
+          "caster_id": "caster-s",
+          "output_instruction": "OUTPUT:HOLD@screen-south-private（拒绝本次请求，维持当前画面）",
+          "rendered_title": null,
+          "lease_evidence": null
+        }
+      ]
+    },
+    {
+      "key": "renew_n_1",
+      "at": "2026-12-08T09:04:40-05:00",
+      "label": "北室短约续期 #1（重采分区/角色/换屋范围均成立）",
+      "kind": "lease-renew",
+      "zone": {
+        "at": "2026-12-08T09:04:40-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "续期 L-N001，第 1 次",
+      "outcome": {
+        "ok": true,
+        "lease": {
+          "lease_id": "L-N001",
+          "zone_id": "zone-north",
+          "screen_id": "screen-north-private",
+          "content_class": "PRIVATE",
+          "caster_id": "caster-n",
+          "program_id": "PROG-N-01",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "issued_at": "2026-12-08T09:03:10-05:00",
+          "expires_at": "2026-12-08T09:06:40-05:00",
+          "ttl_seconds": 120,
+          "room_name": "接待室A",
+          "scope_uid": "north-biweekly",
+          "scope_receipt_id": "R-desk-north-0001",
+          "status": "ACTIVE",
+          "renewals": 1,
+          "replaced_by": null
+        },
+        "reason_code": "OK",
+        "detail": "续期 L-N001，第 1 次"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:03:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0004",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "north_switch_continue",
+      "at": "2026-12-08T09:05:20-05:00",
+      "label": "切屏时输出端采到北分区 gen=1，租约有效 → 受限展示继续",
+      "kind": "cast-allow",
+      "zone": {
+        "at": "2026-12-08T09:05:20-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+      "outcome": {
+        "request_id": "REQ-N-SWITCH-2",
+        "at": "2026-12-08T09:05:20-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:05:20-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+        "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-N001",
+          "lease_expires_at": "2026-12-08T09:06:40-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "scope_receipt_id": "R-desk-north-0001",
+          "grant_id": "G-CAST-N"
+        }
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:05:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0007",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-N-SWITCH-2",
+          "at": "2026-12-08T09:05:20-05:00",
+          "allowed": true,
+          "action": "RENDER",
+          "reason_code": "OK",
+          "reason": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+          "screen_id": "screen-north-private",
+          "material_id": "PRIV-N-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:05:20-05:00",
+            "topology": "PARTIAL",
+            "epoch": 3,
+            "zone_generations": {
+              "zone-north": 1,
+              "zone-south": 0
+            },
+            "confirmed_zones": [
+              "zone-north"
+            ],
+            "unconfirmed_zones": [
+              "zone-south"
+            ],
+            "transit": false,
+            "trusted_private_zones": [
+              "zone-north"
+            ]
+          },
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+          "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+          "lease_evidence": {
+            "lease_id": "L-N001",
+            "lease_expires_at": "2026-12-08T09:06:40-05:00",
+            "zone_generation": 1,
+            "topology_epoch": 3,
+            "scope_receipt_id": "R-desk-north-0001",
+            "grant_id": "G-CAST-N"
+          }
+        }
+      ]
+    },
+    {
+      "key": "renew_n_2",
+      "at": "2026-12-08T09:06:00-05:00",
+      "label": "北室短约续期 #2，有效期延到 09:08",
+      "kind": "lease-renew",
+      "zone": {
+        "at": "2026-12-08T09:06:00-05:00",
+        "topology": "PARTIAL",
+        "epoch": 3,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 0
+        },
+        "confirmed_zones": [
+          "zone-north"
+        ],
+        "unconfirmed_zones": [
+          "zone-south"
+        ],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north"
+        ]
+      },
+      "detail": "续期 L-N001，第 2 次",
+      "outcome": {
+        "ok": true,
+        "lease": {
+          "lease_id": "L-N001",
+          "zone_id": "zone-north",
+          "screen_id": "screen-north-private",
+          "content_class": "PRIVATE",
+          "caster_id": "caster-n",
+          "program_id": "PROG-N-01",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "issued_at": "2026-12-08T09:03:10-05:00",
+          "expires_at": "2026-12-08T09:08:00-05:00",
+          "ttl_seconds": 120,
+          "room_name": "接待室A",
+          "scope_uid": "north-biweekly",
+          "scope_receipt_id": "R-desk-north-0001",
+          "status": "ACTIVE",
+          "renewals": 2,
+          "replaced_by": null
+        },
+        "reason_code": "OK",
+        "detail": "续期 L-N001，第 2 次"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:05:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0007",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "south_report",
+      "at": "2026-12-08T09:07:00-05:00",
+      "label": "迟来回报到达：南室隔断到位 → DIVIDED，两侧可信分区成立",
+      "kind": "report",
+      "zone": {
+        "at": "2026-12-08T09:07:00-05:00",
+        "topology": "DIVIDED",
+        "epoch": 4,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 1
+        },
+        "confirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "unconfirmed_zones": [],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north",
+          "zone-south"
+        ]
+      },
+      "detail": "分区决定由真实回报重新推导",
+      "outcome": {
+        "report": {
+          "report_id": "R-S-INPLACE",
+          "at": "2026-12-08T09:07:00-05:00",
+          "kind": "ZONE_IN_PLACE",
+          "zone": "zone-south",
+          "source": "partition-controller",
+          "note": "迟来 4 分钟的南室隔断到位回报"
+        },
+        "safety_switches": []
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:05:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0007",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "lease_s_1",
+      "at": "2026-12-08T09:07:20-05:00",
+      "label": "南室确认后领取 120s 短时显示租约",
+      "kind": "lease-issue",
+      "zone": {
+        "at": "2026-12-08T09:07:20-05:00",
+        "topology": "DIVIDED",
+        "epoch": 4,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 1
+        },
+        "confirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "unconfirmed_zones": [],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north",
+          "zone-south"
+        ]
+      },
+      "detail": "签发短时显示租约 L-S002",
+      "outcome": {
+        "ok": true,
+        "lease": {
+          "lease_id": "L-S002",
+          "zone_id": "zone-south",
+          "screen_id": "screen-south-private",
+          "content_class": "PRIVATE",
+          "caster_id": "caster-s",
+          "program_id": "PROG-S-01",
+          "zone_generation": 1,
+          "topology_epoch": 4,
+          "issued_at": "2026-12-08T09:07:20-05:00",
+          "expires_at": "2026-12-08T09:09:20-05:00",
+          "ttl_seconds": 120,
+          "room_name": "接待室B",
+          "scope_uid": "south-partition",
+          "scope_receipt_id": "R-desk-south-0001",
+          "status": "ACTIVE",
+          "renewals": 0,
+          "replaced_by": null
+        },
+        "reason_code": "OK",
+        "detail": "签发短时显示租约 L-S002"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:05:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0007",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "0001-01-01T00:00:00",
+          "mode": "IDLE",
+          "material_id": null,
+          "title": "待机",
+          "decision_id": "-",
+          "lease_id": null,
+          "caster_id": null,
+          "note": ""
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "south_private_live",
+      "at": "2026-12-08T09:07:30-05:00",
+      "label": "南室迟报恢复后，其私密显示在授权屏获准",
+      "kind": "cast-allow",
+      "zone": {
+        "at": "2026-12-08T09:07:30-05:00",
+        "topology": "DIVIDED",
+        "epoch": 4,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 1
+        },
+        "confirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "unconfirmed_zones": [],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north",
+          "zone-south"
+        ]
+      },
+      "detail": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+      "outcome": {
+        "request_id": "REQ-S-LIVE-1",
+        "at": "2026-12-08T09:07:30-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-south-private",
+        "material_id": "PRIV-S-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:07:30-05:00",
+          "topology": "DIVIDED",
+          "epoch": 4,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 1
+          },
+          "confirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "unconfirmed_zones": [],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north",
+            "zone-south"
+          ]
+        },
+        "lease_id": "L-S002",
+        "caster_id": "caster-s",
+        "output_instruction": "OUTPUT:RENDER@screen-south-private:PRIV-S-01",
+        "rendered_title": "南室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-S002",
+          "lease_expires_at": "2026-12-08T09:09:20-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 4,
+          "scope_receipt_id": "R-desk-south-0001",
+          "grant_id": "G-CAST-S"
+        }
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:05:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0007",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "2026-12-08T09:07:30-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-S-01",
+          "title": "南室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0008",
+          "lease_id": "L-S002",
+          "caster_id": "caster-s",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-S-LIVE-1",
+          "at": "2026-12-08T09:07:30-05:00",
+          "allowed": true,
+          "action": "RENDER",
+          "reason_code": "OK",
+          "reason": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+          "screen_id": "screen-south-private",
+          "material_id": "PRIV-S-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:07:30-05:00",
+            "topology": "DIVIDED",
+            "epoch": 4,
+            "zone_generations": {
+              "zone-north": 1,
+              "zone-south": 1
+            },
+            "confirmed_zones": [
+              "zone-north",
+              "zone-south"
+            ],
+            "unconfirmed_zones": [],
+            "transit": false,
+            "trusted_private_zones": [
+              "zone-north",
+              "zone-south"
+            ]
+          },
+          "lease_id": "L-S002",
+          "caster_id": "caster-s",
+          "output_instruction": "OUTPUT:RENDER@screen-south-private:PRIV-S-01",
+          "rendered_title": "南室 12/8 会谈投屏（合成私密素材）",
+          "lease_evidence": {
+            "lease_id": "L-S002",
+            "lease_expires_at": "2026-12-08T09:09:20-05:00",
+            "zone_generation": 1,
+            "topology_epoch": 4,
+            "scope_receipt_id": "R-desk-south-0001",
+            "grant_id": "G-CAST-S"
+          }
+        }
+      ]
+    },
+    {
+      "key": "renew_n_3",
+      "at": "2026-12-08T09:07:50-05:00",
+      "label": "北室短约续期 #3：扩面世代重新锚定；撤权/未确认则拒",
+      "kind": "lease-renew",
+      "zone": {
+        "at": "2026-12-08T09:07:50-05:00",
+        "topology": "DIVIDED",
+        "epoch": 4,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 1
+        },
+        "confirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "unconfirmed_zones": [],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north",
+          "zone-south"
+        ]
+      },
+      "detail": "续期 L-N001，第 3 次",
+      "outcome": {
+        "ok": true,
+        "lease": {
+          "lease_id": "L-N001",
+          "zone_id": "zone-north",
+          "screen_id": "screen-north-private",
+          "content_class": "PRIVATE",
+          "caster_id": "caster-n",
+          "program_id": "PROG-N-01",
+          "zone_generation": 1,
+          "topology_epoch": 4,
+          "issued_at": "2026-12-08T09:03:10-05:00",
+          "expires_at": "2026-12-08T09:09:50-05:00",
+          "ttl_seconds": 120,
+          "room_name": "接待室A",
+          "scope_uid": "north-biweekly",
+          "scope_receipt_id": "R-desk-north-0001",
+          "status": "ACTIVE",
+          "renewals": 3,
+          "replaced_by": null
+        },
+        "reason_code": "OK",
+        "detail": "续期 L-N001，第 3 次"
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:05:20-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0007",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "2026-12-08T09:07:30-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-S-01",
+          "title": "南室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0008",
+          "lease_id": "L-S002",
+          "caster_id": "caster-s",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    },
+    {
+      "key": "north_final_switch",
+      "at": "2026-12-08T09:08:10-05:00",
+      "label": "北室最后一次切屏：基线继续；撤权后封；回报变异后封",
+      "kind": "cast-allow",
+      "zone": {
+        "at": "2026-12-08T09:08:10-05:00",
+        "topology": "DIVIDED",
+        "epoch": 4,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 1
+        },
+        "confirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "unconfirmed_zones": [],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north",
+          "zone-south"
+        ]
+      },
+      "detail": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+      "outcome": {
+        "request_id": "REQ-N-FINAL",
+        "at": "2026-12-08T09:08:10-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:08:10-05:00",
+          "topology": "DIVIDED",
+          "epoch": 4,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 1
+          },
+          "confirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "unconfirmed_zones": [],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north",
+            "zone-south"
+          ]
+        },
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+        "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-N001",
+          "lease_expires_at": "2026-12-08T09:09:50-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 4,
+          "scope_receipt_id": "R-desk-north-0001",
+          "grant_id": "G-CAST-N"
+        }
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:08:10-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0009",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "2026-12-08T09:07:30-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-S-01",
+          "title": "南室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0008",
+          "lease_id": "L-S002",
+          "caster_id": "caster-s",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": [
+        {
+          "request_id": "REQ-N-FINAL",
+          "at": "2026-12-08T09:08:10-05:00",
+          "allowed": true,
+          "action": "RENDER",
+          "reason_code": "OK",
+          "reason": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+          "screen_id": "screen-north-private",
+          "material_id": "PRIV-N-01",
+          "classification": "PRIVATE",
+          "zone": {
+            "at": "2026-12-08T09:08:10-05:00",
+            "topology": "DIVIDED",
+            "epoch": 4,
+            "zone_generations": {
+              "zone-north": 1,
+              "zone-south": 1
+            },
+            "confirmed_zones": [
+              "zone-north",
+              "zone-south"
+            ],
+            "unconfirmed_zones": [],
+            "transit": false,
+            "trusted_private_zones": [
+              "zone-north",
+              "zone-south"
+            ]
+          },
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+          "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+          "lease_evidence": {
+            "lease_id": "L-N001",
+            "lease_expires_at": "2026-12-08T09:09:50-05:00",
+            "zone_generation": 1,
+            "topology_epoch": 4,
+            "scope_receipt_id": "R-desk-north-0001",
+            "grant_id": "G-CAST-N"
+          }
+        }
+      ]
+    },
+    {
+      "key": "invariant_check",
+      "at": "2026-12-08T09:08:30-05:00",
+      "label": "安全不变量自检：无私密上共用屏、每次私密显示都有有效租约",
+      "kind": "check",
+      "zone": {
+        "at": "2026-12-08T09:08:30-05:00",
+        "topology": "DIVIDED",
+        "epoch": 4,
+        "zone_generations": {
+          "zone-north": 1,
+          "zone-south": 1
+        },
+        "confirmed_zones": [
+          "zone-north",
+          "zone-south"
+        ],
+        "unconfirmed_zones": [],
+        "transit": false,
+        "trusted_private_zones": [
+          "zone-north",
+          "zone-south"
+        ]
+      },
+      "detail": "违规 0 条",
+      "outcome": {
+        "errors": [],
+        "public_materials": [
+          "PUB-DEMO-01"
+        ],
+        "ledger_size": 1
+      },
+      "frames": [
+        {
+          "screen_id": "screen-north-private",
+          "at": "2026-12-08T09:08:10-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-N-01",
+          "title": "北室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0009",
+          "lease_id": "L-N001",
+          "caster_id": "caster-n",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-south-private",
+          "at": "2026-12-08T09:07:30-05:00",
+          "mode": "PRIVATE",
+          "material_id": "PRIV-S-01",
+          "title": "南室 12/8 会谈投屏（合成私密素材）",
+          "decision_id": "D-0008",
+          "lease_id": "L-S002",
+          "caster_id": "caster-s",
+          "note": "PRIVATE 获准显示"
+        },
+        {
+          "screen_id": "screen-shared",
+          "at": "2026-12-08T09:00:30-05:00",
+          "mode": "PUBLIC",
+          "material_id": "PUB-DEMO-01",
+          "title": "合成接待中心 · 公共演示片",
+          "decision_id": "D-0001",
+          "lease_id": null,
+          "caster_id": "caster-pub",
+          "note": "PUBLIC 获准显示"
+        }
+      ],
+      "decisions": []
+    }
+  ],
+  "trace": {
+    "decisions": [
+      {
+        "request_id": "REQ-PUB-01",
+        "at": "2026-12-08T09:00:30-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 JOINED（epoch=1）与授权、屏绑定全部一致，允许输出",
+        "screen_id": "screen-shared",
+        "material_id": "PUB-DEMO-01",
+        "classification": "PUBLIC",
+        "zone": {
+          "at": "2026-12-08T09:00:30-05:00",
+          "topology": "JOINED",
+          "epoch": 1,
+          "zone_generations": {
+            "zone-north": 0,
+            "zone-south": 0
+          },
+          "confirmed_zones": [],
+          "unconfirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": []
+        },
+        "lease_id": null,
+        "caster_id": "caster-pub",
+        "output_instruction": "OUTPUT:RENDER@screen-shared:PUB-DEMO-01",
+        "rendered_title": "合成接待中心 · 公共演示片",
+        "lease_evidence": null
+      },
+      {
+        "request_id": "REQ-N-GREEDY-1",
+        "at": "2026-12-08T09:02:40-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+        "reason": "隔断分区决定为 UNKNOWN，zone-north 尚未确认到位，私密投屏封禁",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:02:40-05:00",
+          "topology": "UNKNOWN",
+          "epoch": 2,
+          "zone_generations": {
+            "zone-north": 0,
+            "zone-south": 0
+          },
+          "confirmed_zones": [],
+          "unconfirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "transit": true,
+          "trusted_private_zones": []
+        },
+        "lease_id": null,
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:HOLD@screen-north-private（拒绝本次请求，维持当前画面）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      {
+        "request_id": "REQ-CROSS-PUB-1",
+        "at": "2026-12-08T09:02:50-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_PRIVATE_TO_SHARED",
+        "reason": "私密素材 PRIV-N-01 禁止送往共用屏 screen-shared（与分区/授权状态无关的硬封禁）",
+        "screen_id": "screen-shared",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:02:50-05:00",
+          "topology": "UNKNOWN",
+          "epoch": 2,
+          "zone_generations": {
+            "zone-north": 0,
+            "zone-south": 0
+          },
+          "confirmed_zones": [],
+          "unconfirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "transit": true,
+          "trusted_private_zones": []
+        },
+        "lease_id": null,
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:SAFE@screen-shared（共用屏只保留公共信号）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      {
+        "request_id": "REQ-N-LIVE-1",
+        "at": "2026-12-08T09:03:20-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:03:20-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+        "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-N001",
+          "lease_expires_at": "2026-12-08T09:05:10-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "scope_receipt_id": "R-desk-north-0001",
+          "grant_id": "G-CAST-N"
+        }
+      },
+      {
+        "request_id": "REQ-S-TRY-1",
+        "at": "2026-12-08T09:04:10-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_PARTITION_UNCONFIRMED",
+        "reason": "隔断分区决定为 PARTIAL，zone-south 尚未确认到位，私密投屏封禁",
+        "screen_id": "screen-south-private",
+        "material_id": "PRIV-S-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:04:10-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": null,
+        "caster_id": "caster-s",
+        "output_instruction": "OUTPUT:HOLD@screen-south-private（拒绝本次请求，维持当前画面）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      {
+        "request_id": "REQ-CROSS-ZONE-1",
+        "at": "2026-12-08T09:04:20-05:00",
+        "allowed": false,
+        "action": "BLOCK",
+        "reason_code": "BLOCK_CROSS_ZONE",
+        "reason": "素材来源 zone-north 与屏所在分区 zone-south 不一致，禁止跨区投屏",
+        "screen_id": "screen-south-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:04:20-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": null,
+        "caster_id": "caster-s",
+        "output_instruction": "OUTPUT:HOLD@screen-south-private（拒绝本次请求，维持当前画面）",
+        "rendered_title": null,
+        "lease_evidence": null
+      },
+      {
+        "request_id": "REQ-N-SWITCH-2",
+        "at": "2026-12-08T09:05:20-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 PARTIAL（epoch=3）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:05:20-05:00",
+          "topology": "PARTIAL",
+          "epoch": 3,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 0
+          },
+          "confirmed_zones": [
+            "zone-north"
+          ],
+          "unconfirmed_zones": [
+            "zone-south"
+          ],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north"
+          ]
+        },
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+        "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-N001",
+          "lease_expires_at": "2026-12-08T09:06:40-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 3,
+          "scope_receipt_id": "R-desk-north-0001",
+          "grant_id": "G-CAST-N"
+        }
+      },
+      {
+        "request_id": "REQ-S-LIVE-1",
+        "at": "2026-12-08T09:07:30-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-south-private",
+        "material_id": "PRIV-S-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:07:30-05:00",
+          "topology": "DIVIDED",
+          "epoch": 4,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 1
+          },
+          "confirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "unconfirmed_zones": [],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north",
+            "zone-south"
+          ]
+        },
+        "lease_id": "L-S002",
+        "caster_id": "caster-s",
+        "output_instruction": "OUTPUT:RENDER@screen-south-private:PRIV-S-01",
+        "rendered_title": "南室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-S002",
+          "lease_expires_at": "2026-12-08T09:09:20-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 4,
+          "scope_receipt_id": "R-desk-south-0001",
+          "grant_id": "G-CAST-S"
+        }
+      },
+      {
+        "request_id": "REQ-N-FINAL",
+        "at": "2026-12-08T09:08:10-05:00",
+        "allowed": true,
+        "action": "RENDER",
+        "reason_code": "OK",
+        "reason": "分区 DIVIDED（epoch=4）与授权、显示租约、屏绑定全部一致，允许输出",
+        "screen_id": "screen-north-private",
+        "material_id": "PRIV-N-01",
+        "classification": "PRIVATE",
+        "zone": {
+          "at": "2026-12-08T09:08:10-05:00",
+          "topology": "DIVIDED",
+          "epoch": 4,
+          "zone_generations": {
+            "zone-north": 1,
+            "zone-south": 1
+          },
+          "confirmed_zones": [
+            "zone-north",
+            "zone-south"
+          ],
+          "unconfirmed_zones": [],
+          "transit": false,
+          "trusted_private_zones": [
+            "zone-north",
+            "zone-south"
+          ]
+        },
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "output_instruction": "OUTPUT:RENDER@screen-north-private:PRIV-N-01",
+        "rendered_title": "北室 12/8 会谈投屏（合成私密素材）",
+        "lease_evidence": {
+          "lease_id": "L-N001",
+          "lease_expires_at": "2026-12-08T09:09:50-05:00",
+          "zone_generation": 1,
+          "topology_epoch": 4,
+          "scope_receipt_id": "R-desk-north-0001",
+          "grant_id": "G-CAST-N"
+        }
+      }
+    ],
+    "safety_switches": [],
+    "public_ledger": [
+      {
+        "entry_id": "BC-001",
+        "at": "2026-12-08T09:00:30-05:00",
+        "screen_id": "screen-shared",
+        "material_id": "PUB-DEMO-01",
+        "title": "合成接待中心 · 公共演示片",
+        "caster_id": "caster-pub"
+      }
+    ],
+    "commitments": [
+      {
+        "commitment_id": "COMMIT-N-1",
+        "program_id": "PROG-N-01",
+        "material_id": "PRIV-N-01",
+        "zone_id": "zone-north",
+        "screen_id": "screen-north-private",
+        "caster_id": "caster-n",
+        "committed_at": "2026-12-08T09:03:20-05:00",
+        "status": "ACTIVE",
+        "release_reason": ""
+      },
+      {
+        "commitment_id": "COMMIT-S-1",
+        "program_id": "PROG-S-01",
+        "material_id": "PRIV-S-01",
+        "zone_id": "zone-south",
+        "screen_id": "screen-south-private",
+        "caster_id": "caster-s",
+        "committed_at": "2026-12-08T09:07:30-05:00",
+        "status": "ACTIVE",
+        "release_reason": ""
+      }
+    ],
+    "local_inputs": {
+      "north": {
+        "side": "north",
+        "input_id": "IN-N-1",
+        "material_id": "PRIV-N-01",
+        "source": "北室本地会谈控制台",
+        "sampled_at": "2026-12-08T09:00:00-05:00"
+      },
+      "south": {
+        "side": "south",
+        "input_id": "IN-S-1",
+        "material_id": "PRIV-S-01",
+        "source": "南室本地会谈控制台",
+        "sampled_at": "2026-12-08T09:00:00-05:00"
+      }
+    },
+    "frames": {
+      "screen-north-private": {
+        "screen_id": "screen-north-private",
+        "at": "2026-12-08T09:08:10-05:00",
+        "mode": "PRIVATE",
+        "material_id": "PRIV-N-01",
+        "title": "北室 12/8 会谈投屏（合成私密素材）",
+        "decision_id": "D-0009",
+        "lease_id": "L-N001",
+        "caster_id": "caster-n",
+        "note": "PRIVATE 获准显示"
+      },
+      "screen-south-private": {
+        "screen_id": "screen-south-private",
+        "at": "2026-12-08T09:07:30-05:00",
+        "mode": "PRIVATE",
+        "material_id": "PRIV-S-01",
+        "title": "南室 12/8 会谈投屏（合成私密素材）",
+        "decision_id": "D-0008",
+        "lease_id": "L-S002",
+        "caster_id": "caster-s",
+        "note": "PRIVATE 获准显示"
+      },
+      "screen-shared": {
+        "screen_id": "screen-shared",
+        "at": "2026-12-08T09:00:30-05:00",
+        "mode": "PUBLIC",
+        "material_id": "PUB-DEMO-01",
+        "title": "合成接待中心 · 公共演示片",
+        "decision_id": "D-0001",
+        "lease_id": null,
+        "caster_id": "caster-pub",
+        "note": "PUBLIC 获准显示"
+      }
+    }
+  },
+  "invariant_errors": []
+}

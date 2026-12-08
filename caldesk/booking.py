@@ -129,16 +129,29 @@ class BookingEngine:
         fee, reason = (reschedule_fee(moment, recurrence_id)
                        if moment else (0.0, "未计费（未提供当前时刻）"))
         ov = Override(recurrence_id=recurrence_id, new_start=new_start,
-                      sequence=series.sequence + 1)
-        series.overrides.append(ov)
+                      room=target_room, sequence=series.sequence + 1)
+        # 同一原实例的多次改约以 *最新一份合法回单* 为准：替换旧例外，
+        # 否则 override_for 永远命中第一条，第二次确认的时间/房间不会
+        # 进入对外占用（known_issues/rebook.py 的 D2）。经办回执仍逐条
+        # append 到 archive.receipts，历史可审计、不被覆盖。
+        self._upsert_override(series, ov)
         series.sequence += 1
         if interpreter:
             self.interpreter_busy.setdefault(interpreter, []).append(
                 (new_start, new_end))
         receipt = self._receipt(series, recurrence_id, "RESCHEDULE",
-                                new_start, reason, fee)
+                                new_start, reason, fee,
+                                new_room=target_room.name)
         archive.receipts.append(receipt)
         return receipt
+
+    @staticmethod
+    def _upsert_override(series: Series, ov: Override) -> None:
+        for index, existing in enumerate(series.overrides):
+            if existing.recurrence_id == ov.recurrence_id:
+                series.overrides[index] = ov
+                return
+        series.overrides.append(ov)
 
     def cancel_instance(self, uid: str, recurrence_id: datetime,
                         moment: datetime | None = None) -> Receipt:
@@ -147,9 +160,11 @@ class BookingEngine:
             raise BookingError("RECURRENCE-ID 不是该周期的真实实例")
         fee, reason = (reschedule_fee(moment, recurrence_id)
                        if moment else (0.0, "未计费（未提供当前时刻）"))
-        series.overrides.append(Override(recurrence_id=recurrence_id,
-                                         cancelled=True,
-                                         sequence=series.sequence + 1))
+        cancel_ov = Override(recurrence_id=recurrence_id,
+                             cancelled=True,
+                             sequence=series.sequence + 1)
+        # 取消同样是该原实例的最新合法决定，覆盖此前的改时例外
+        self._upsert_override(series, cancel_ov)
         series.exdates.add(recurrence_id)
         series.sequence += 1
         receipt = self._receipt(series, recurrence_id, "CANCEL", None,
@@ -158,14 +173,15 @@ class BookingEngine:
         return receipt
 
     def _receipt(self, series: Series, recurrence_id: datetime, action: str,
-                 new_start, reason: str, fee: float) -> Receipt:
+                 new_start, reason: str, fee: float,
+                 new_room: str | None = None) -> Receipt:
         self._receipt_seq += 1
         return Receipt(
             receipt_id=f"R-{self.desk_id}-{self._receipt_seq:04d}",
             uid=series.uid, recurrence_id=recurrence_id, action=action,
             actor=self.desk_id, guest=series.guest,
             old_start=recurrence_id, new_start=new_start,
-            note=f"{reason}；费用 {fee:.0f}")
+            note=f"{reason}；费用 {fee:.0f}", new_room=new_room)
 
     # ------------------------------------------------------------------
     # 新请求：无障碍房 + 连续两场同一口译员，原子确认
