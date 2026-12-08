@@ -46,10 +46,23 @@ class Series:
         return expand_weekly_rrule(self.start, self.rrule, horizon=horizon)
 
     def override_for(self, key: datetime) -> "Override | None":
-        for ov in self.overrides:
-            if ov.recurrence_id == key:
-                return ov
-        return None
+        """返回该原实例当前有效的例外。
+
+        同一 RECURRENCE-ID 多次改约时，以 SEQUENCE/列表中最后一次 accepted
+        为准；旧经办回执仍保留在 ``InternalArchive.receipts`` 中。
+        """
+        matches = [ov for ov in self.overrides if ov.recurrence_id == key]
+        if not matches:
+            return None
+        return max(matches, key=lambda ov: (ov.sequence, self.overrides.index(ov)))
+
+    def replace_override(self, override: "Override") -> None:
+        """按 RECURRENCE-ID 替换当前例外；没有同键例外时追加。"""
+        for index, existing in enumerate(self.overrides):
+            if existing.recurrence_id == override.recurrence_id:
+                self.overrides[index] = override
+                return
+        self.overrides.append(override)
 
     def effective_occurrences(self, horizon: datetime | None = None):
         """展开为真正占用房间的 (起点, 终点, 来源覆盖项或 None)。
@@ -74,7 +87,7 @@ class Series:
 
 @dataclass
 class Override:
-    """按“原实例”做的例外（改时或取消）。"""
+    """按“原实例”做的例外（改时/改房或取消）。"""
 
     recurrence_id: datetime    # 原实例的原始起点
     new_start: datetime | None = None
@@ -82,6 +95,7 @@ class Override:
     summary: str | None = None
     guest: str | None = None
     sequence: int = 0
+    room: Room | None = None   # 改房后真正占用的房间；None 表示沿用主事件房间
 
     @property
     def is_reschedule(self) -> bool:
@@ -101,6 +115,7 @@ class Receipt:
     old_start: datetime
     new_start: datetime | None
     note: str = ""
+    new_room: str | None = None
 
 
 @dataclass
@@ -125,5 +140,7 @@ class InternalArchive:
         out = []
         for s in self.series:
             for start, end, ov in s.effective_occurrences(horizon):
-                out.append((s.room, start, end, s, ov))
+                room = (ov.room if ov is not None and ov.room is not None
+                        else s.room)
+                out.append((room, start, end, s, ov))
         return out

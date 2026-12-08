@@ -9,6 +9,7 @@
 * ``external``    : 外借匿名日历：只含连续占用区段，可在另一账户打开
 * ``policy``      : 提前安排周期与临时改约的代价/报价策略
 * ``notices``     : 订阅更新通知
+* ``rollcall``    : 匿名消防演练清点的版本化范围、封账审核与匿名核验
 """
 
 from .time_utils import NY, utc, local, as_utc, now_utc
@@ -16,6 +17,25 @@ from .model import Room, Series, Override, Receipt, InternalArchive
 from .booking import BookingEngine, BookingError, Quote
 from .external import ExternalLender
 from .ical import ICalendarReader, ICalendarWriter
+from .rollcall import (
+    AuthorityGrant,
+    AuthorityRegistry,
+    CompatibilityError,
+    ConclusionStatus,
+    ExternalCountPortal,
+    FullCoverageDeclaration,
+    Placement,
+    PlacementManifest,
+    PublicCountView,
+    PublicVerificationEntry,
+    RecontactGate,
+    RecountMaterial,
+    RollCallLedger,
+    RollcallError,
+    Role,
+    SealService,
+    VerificationReceipt,
+)
 
 __all__ = [
     "NY",
@@ -34,4 +54,21 @@ __all__ = [
     "ExternalLender",
     "ICalendarReader",
     "ICalendarWriter",
+    "AuthorityGrant",
+    "AuthorityRegistry",
+    "CompatibilityError",
+    "ConclusionStatus",
+    "ExternalCountPortal",
+    "FullCoverageDeclaration",
+    "Placement",
+    "PlacementManifest",
+    "PublicCountView",
+    "PublicVerificationEntry",
+    "RecontactGate",
+    "RecountMaterial",
+    "RollCallLedger",
+    "RollcallError",
+    "Role",
+    "SealService",
+    "VerificationReceipt",
 ]

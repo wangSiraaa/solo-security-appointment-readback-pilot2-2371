@@ -1,7 +1,8 @@
 """命令行入口：
 
-* ``python -m caldesk.cli cost``                 —— 向用户公开的代价说明
-* ``python -m caldesk.cli demo <输出目录>``      —— 跑通题面完整情节并落盘 ICS
+* ``python -m caldesk.cli cost``                  —— 向用户公开的代价说明
+* ``python -m caldesk.cli demo <输出目录>``       —— 跑通预约情节并落盘 ICS
+* ``python -m caldesk.cli rollcall-demo [输出目录]`` —— 跑通匿名清点封账情节
 """
 
 from __future__ import annotations
@@ -23,6 +24,12 @@ def main(argv: list[str] | None = None) -> int:
         from .scenario import run_scenario
         result = run_scenario(out)
         print(result)
+        return 0
+    if argv[0] == "rollcall-demo":
+        out = Path(argv[1]) if len(argv) > 1 else None
+        from .rollcall_scenario import format_rollcall_demo, run_rollcall_demo
+        demo = run_rollcall_demo(out)
+        print(format_rollcall_demo(demo))
         return 0
     print(__doc__)
     return 2

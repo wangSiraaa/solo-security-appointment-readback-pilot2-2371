@@ -55,22 +55,40 @@ class BookingEngine:
     # ------------------------------------------------------------------
     def room_busy(self, room_name: str) -> list[tuple[datetime, datetime]]:
         """某房间的全部占用区间（来自两馆周期档案 + 本台预订 + 报价锁定）。"""
-        out: list[tuple[datetime, datetime]] = []
+        return [(start, end) for start, end, _s, _ov in
+                self.room_occupancy(room_name)]
+
+    def room_occupancy(self, room_name: str) -> list[tuple[datetime, datetime,
+                                                            Series | None,
+                                                            Override | None]]:
+        """同 :meth:`room_busy`，但保留占用来源，供改约时排除自身旧实例。"""
+        out: list[tuple[datetime, datetime, Series | None, Override | None]] = []
         for archive in self.archives:
-            for room, start, end, _s, _ov in archive.all_occupancy(self.horizon):
+            for room, start, end, s, ov in archive.all_occupancy(self.horizon):
                 if room.name == room_name:
-                    out.append((start, end))
+                    out.append((start, end, s, ov))
         for r in self.reservations:
             if r.room.name == room_name:
-                out.append((r.start, r.end))
+                out.append((r.start, r.end, None, None))
         for q in self.holds:
             if q.room == room_name:
-                out.append((q.start, q.end))
-        return sorted(out)
+                out.append((q.start, q.end, None, None))
+        return sorted(out, key=lambda item: item[0])
 
     def is_room_free(self, room: Room, start: datetime, end: datetime) -> bool:
         return not any(_overlaps(start, end, bs, be)
                        for bs, be in self.room_busy(room.name))
+
+    def _instance_occupies(self, source: Series | None,
+                           override: Override | None,
+                           occupancy_start: datetime,
+                           series: Series, recurrence_id: datetime) -> bool:
+        """判断一条占用是否就是正在改约的那个周期实例的旧占用。"""
+        if source is not series:
+            return False
+        if override is not None:
+            return override.recurrence_id == recurrence_id
+        return occupancy_start == recurrence_id
 
     def available_rooms(self, start: datetime, end: datetime,
                         accessible: bool = False) -> list[Room]:
@@ -119,9 +137,14 @@ class BookingEngine:
         target_room = self.rooms[new_room_name] if new_room_name else series.room
         new_end = new_start + (series.end - series.start)
 
-        if not self.is_room_free(target_room, new_start, new_end):
-            raise BookingError(
-                f"目标房间 {target_room.name} 在 {new_start:%Y-%m-%d %H:%M} 已被占用")
+        for busy_start, busy_end, source_series, source_override in \
+                self.room_occupancy(target_room.name):
+            if self._instance_occupies(source_series, source_override,
+                                       busy_start, series, recurrence_id):
+                continue
+            if _overlaps(new_start, new_end, busy_start, busy_end):
+                raise BookingError(
+                    f"目标房间 {target_room.name} 在 {new_start:%Y-%m-%d %H:%M} 已被占用")
         if interpreter and not self.is_interpreter_free(
                 interpreter, new_start, new_end):
             raise BookingError(f"口译员 {interpreter} 该时段已有占用")
@@ -129,14 +152,16 @@ class BookingEngine:
         fee, reason = (reschedule_fee(moment, recurrence_id)
                        if moment else (0.0, "未计费（未提供当前时刻）"))
         ov = Override(recurrence_id=recurrence_id, new_start=new_start,
-                      sequence=series.sequence + 1)
-        series.overrides.append(ov)
+                      sequence=series.sequence + 1, room=target_room)
+        # 同一原实例的第二次 accepted 改约必须替换当前例外；旧回执仍留档。
+        series.replace_override(ov)
         series.sequence += 1
         if interpreter:
             self.interpreter_busy.setdefault(interpreter, []).append(
                 (new_start, new_end))
         receipt = self._receipt(series, recurrence_id, "RESCHEDULE",
-                                new_start, reason, fee)
+                                new_start, reason, fee,
+                                new_room=target_room.name)
         archive.receipts.append(receipt)
         return receipt
 
@@ -147,9 +172,9 @@ class BookingEngine:
             raise BookingError("RECURRENCE-ID 不是该周期的真实实例")
         fee, reason = (reschedule_fee(moment, recurrence_id)
                        if moment else (0.0, "未计费（未提供当前时刻）"))
-        series.overrides.append(Override(recurrence_id=recurrence_id,
-                                         cancelled=True,
-                                         sequence=series.sequence + 1))
+        series.replace_override(Override(
+            recurrence_id=recurrence_id, cancelled=True,
+            sequence=series.sequence + 1, room=series.room))
         series.exdates.add(recurrence_id)
         series.sequence += 1
         receipt = self._receipt(series, recurrence_id, "CANCEL", None,
@@ -158,14 +183,15 @@ class BookingEngine:
         return receipt
 
     def _receipt(self, series: Series, recurrence_id: datetime, action: str,
-                 new_start, reason: str, fee: float) -> Receipt:
+                 new_start, reason: str, fee: float,
+                 new_room: str | None = None) -> Receipt:
         self._receipt_seq += 1
         return Receipt(
             receipt_id=f"R-{self.desk_id}-{self._receipt_seq:04d}",
             uid=series.uid, recurrence_id=recurrence_id, action=action,
             actor=self.desk_id, guest=series.guest,
             old_start=recurrence_id, new_start=new_start,
-            note=f"{reason}；费用 {fee:.0f}")
+            note=f"{reason}；费用 {fee:.0f}", new_room=new_room)
 
     # ------------------------------------------------------------------
     # 新请求：无障碍房 + 连续两场同一口译员，原子确认

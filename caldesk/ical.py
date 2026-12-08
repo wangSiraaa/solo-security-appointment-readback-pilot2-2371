@@ -125,12 +125,15 @@ class ICalendarReader:
             if status == "CANCELLED":
                 series.overrides.append(
                     Override(recurrence_id=rid, cancelled=True,
-                             sequence=sequence))
+                             sequence=sequence, room=series.room))
                 series.exdates.add(rid)
             else:
                 new_start = self._dt(props, "DTSTART", default_tz)
+                location = props.get("LOCATION")
+                override_room = (rooms.get(location[2]) if location else None)
                 ov = Override(recurrence_id=rid, new_start=new_start,
-                              sequence=sequence)
+                              sequence=sequence,
+                              room=override_room or series.room)
                 if "SUMMARY" in props:
                     ov.summary = _unescape_text(props["SUMMARY"][2])
                 series.overrides.append(ov)
@@ -277,7 +280,9 @@ class ICalendarWriter:
             out.append(self._line(f"DTEND;{end_spec}"))
             summary = ov.summary or s.summary
             out.append(self._line(f"SUMMARY:{_escape_text(summary)}"))
-            out.append(self._line(f"LOCATION:{_escape_text(s.room.name)}"))
+            effective_room = ov.room or s.room
+            out.append(self._line(
+                f"LOCATION:{_escape_text(effective_room.name)}"))
         out.append("END:VEVENT\r\n")
         return "".join(out)
 
